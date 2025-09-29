@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌟 Misión Liderazgo Total: Construyendo Liderazgos que Salvan Vidas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #111111; color: #E5E7EB; }
+    h1, h2, h3, .font-title { font-family: 'Orbitron', sans-serif; }
+    .theme-text-orange { color: #F97316; text-shadow: 0 0 10px rgba(249,115,22,.7); }
+    .theme-box { border: 2px solid #4B5563; box-shadow: 0 0 15px rgba(249,115,22,.2), inset 0 0 8px rgba(75,85,99,.5); background: rgba(20,20,20,.6); backdrop-filter: blur(10px); }
+    .theme-button { border: 2px solid; transition: all .3s ease; text-shadow: 0 0 2px currentColor; }
+    .theme-button-primary { border-color:#F97316; color:#FDBA74; background:transparent; box-shadow:0 0 5px #F97316, inset 0 0 5px rgba(249,115,22,.3); }
+    .theme-button-primary:hover { background:#F97316; color:#111; box-shadow:0 0 20px #F97316; }
+    .theme-button-secondary { border-color:#9CA3AF; color:#E5E7EB; box-shadow:0 0 5px #9CA3AF, inset 0 0 5px rgba(156,163,175,.2); }
+    .theme-button-secondary:hover { background:#9CA3AF; color:#111; box-shadow:0 0 20px #9CA3AF; }
+    .option-item { border: 2px solid #4B5563; background: rgba(40,40,40,.5); transition: all .2s; }
+    .option-item:hover, .option-item.selected { border-color:#F97316; background: rgba(249,115,22,.2); box-shadow: 0 0 10px #F97316; }
+    .progress-bar-inner { transition: all .5s ease-in-out; text-shadow: 0 0 4px rgba(0,0,0,0.8); }
+    .timer-bar-inner { transition: all 1s linear; animation: pulse-orange 2s infinite; }
+    @keyframes pulse-orange { 0%{ box-shadow:0 0 3px #F97316 } 50%{ box-shadow:0 0 10px #F97316 } 100%{ box-shadow:0 0 3px #F97316 } }
+    .option-item:focus, .theme-select:focus { outline: none; box-shadow: 0 0 0 3px rgba(249,115,22,.6); border-color: #F97316; }
+    .pulsing-badge { animation: pulse-badge 2s infinite ease-in-out; }
+    @keyframes pulse-badge { 
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(252, 211, 77, 0.5)); }
+      50% { filter: drop-shadow(0 0 20px rgba(251, 191, 36, 1)); }
+    }
+    .theme-select {
+        background-color: #1f2937;
+        border: 2px solid #4b5563;
+        color: #e5e7eb;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%239ca3af' class='bi bi-chevron-down' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708 .708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 1em 1em;
+        padding-right: 2.5rem;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-2 sm:p-4">
+  <div id="game-container" class="w-full max-w-4xl mx-auto">
+    <!-- Pantalla inicial -->
+    <div id="start-screen" class="text-center">
+      <img src="https://i.imgur.com/jrW2403.png" alt="Logo de la Agencia Nacional de Seguridad Vial y Equipares" class="mx-auto mb-6 h-20" />
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-orange-500 mb-2 theme-text-orange">🌟 Misión: Liderazgo Total</h1>
+      <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-amber-300 mb-4 font-title">Construyendo Liderazgos que Salvan Vidas</h2>
+      <div class="theme-box p-4 sm:p-6 rounded-2xl">
+        <p class="text-sm sm:text-base text-gray-200 mb-2">Tu comunidad te necesita. Más allá de las normas y el asfalto, la seguridad vial se construye con liderazgos valientes que se atreven a proponer, unir y actuar. No necesitas un cargo, solo el compromiso de proteger la vida.</p>
+        <p class="text-sm sm:text-base text-amber-200 font-medium mb-6">Tu misión es superar 10 retos que pondrán a prueba tus habilidades de gestión, comunicación y estrategia. Demuestra que eres una voz capaz de transformar tu territorio en un lugar más seguro para todas y todos.</p>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+          <button onclick="startGame()" class="theme-button theme-button-primary font-bold py-3 px-6 sm:px-8 rounded-lg text-base sm:text-lg uppercase font-title">Aceptar Misión</button>
+          <button onclick="toggleFullScreen()" class="sm:hidden theme-button theme-button-secondary font-bold py-3 px-6 rounded-lg text-base uppercase font-title flex items-center justify-center gap-2">
+            <i class="ph ph-arrows-out"></i>
+            Pantalla Completa
+          </button>
+        </div>
+        <p class="sm:hidden mt-2 text-xs text-gray-400">Sugerencia: activa <b>pantalla completa</b> para una mejor experiencia.</p>
+      </div>
+    </div>
+
+    <!-- Juego principal -->
+    <div id="main-game" class="hidden">
+      <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full items-start">
+        
+        <!-- Bars Container -->
+        <div class="w-full sm:w-auto flex flex-row gap-4 items-start shrink-0">
+          <!-- Progress Bar -->
+          <div class="relative w-full sm:w-8 h-8 sm:h-64 bg-gray-800 rounded-full border-2 border-gray-600 overflow-hidden">
+            <div id="progress-bar" class="absolute bottom-0 left-0 bg-gradient-to-r sm:bg-gradient-to-t from-orange-500 to-amber-500 progress-bar-inner flex items-center justify-center text-white font-bold text-xs font-title" style="width: 0%; height: 0%;">
+              <!-- Text content is set by JS -->
+            </div>
+          </div>
+          <!-- Timer Bar -->
+          <div class="relative w-full sm:w-4 h-4 sm:h-64 bg-gray-800 rounded-full border-2 border-gray-600 overflow-hidden">
+            <div id="timer-bar" class="absolute bottom-0 left-0 w-full bg-gradient-to-r sm:bg-gradient-to-t from-amber-400 to-orange-500 rounded-full timer-bar-inner" style="width: 100%; height: 100%;">
+            </div>
+          </div>
+        </div>
+
+        <!-- Game Content Wrapper -->
+        <div class="flex-grow w-full">
+          <div id="game-content" class="theme-box p-4 rounded-2xl relative h-full">
+            <button id="fullscreen-btn" onclick="toggleFullScreen()" class="sm:hidden absolute top-2 right-2 text-gray-400 hover:text-white transition-colors z-20" aria-label="Pantalla completa">
+              <i class="ph ph-arrows-out text-2xl"></i>
+            </button>
+            <div class="flex justify-between items-start mb-2">
+              <h2 id="puzzle-title" class="text-xl sm:text-2xl font-bold text-orange-400 flex items-center gap-3"></h2>
+            </div>
+            <div id="puzzle-content" class="min-h-[280px] sm:min-h-[320px]"></div>
+            <div id="navigation-buttons" class="mt-4 flex justify-end items-center"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Pantalla final -->
+    <div id="win-screen" class="hidden text-center">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-amber-400 mb-2 theme-text-orange">¡Misión Cumplida!</h1>
+        <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-amber-300 mb-4 font-title">Liderazgo Total Alcanzado</h2>
+        <div class="theme-box p-4 sm:p-8 rounded-2xl">
+            <img src="https://i.imgur.com/jrW2403.png" alt="Logo de la Agencia Nacional de Seguridad Vial y Equipares" class="mx-auto mb-6 h-16" />
+            <div class="flex flex-col md:flex-row justify-center items-center gap-x-6 gap-y-4 mb-6">
+                 <svg class="w-24 h-24 sm:w-32 sm:h-32 pulsing-badge flex-shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 2.5C50 2.5 95 20 95 50C95 80 50 97.5 50 97.5C50 97.5 5 80 5 50C5 20 50 2.5 50 2.5Z" fill="url(#shield-gradient-dark-win)"/>
+                    <path d="M50 7.5C50 7.5 90 23.75 90 50C90 76.25 50 92.5 50 92.5C50 92.5 10 76.25 10 50C10 23.75 50 7.5 50 7.5Z" fill="url(#shield-gradient-light-win)" stroke="url(#shield-stroke-gradient-win)" stroke-width="2"/>
+                    
+                    <!-- Icono de comunidad/liderazgo -->
+                    <g stroke="#111827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#111827">
+                        <circle cx="50" cy="35" r="7"/>
+                        <path d="M40 75 C 40 55, 60 55, 60 75 Z"/>
+                        <circle cx="33" cy="45" r="5"/>
+                        <path d="M25 75 C 25 60, 41 60, 41 75 Z"/>
+                        <circle cx="67" cy="45" r="5"/>
+                        <path d="M59 75 C 59 60, 75 60, 75 75 Z"/>
+                    </g>
+                    <g stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="white">
+                        <circle cx="50" cy="35" r="7"/>
+                        <path d="M40 75 C 40 55, 60 55, 60 75 Z"/>
+                        <circle cx="33" cy="45" r="5"/>
+                        <path d="M25 75 C 25 60, 41 60, 41 75 Z"/>
+                        <circle cx="67" cy="45" r="5"/>
+                        <path d="M59 75 C 59 60, 75 60, 75 75 Z"/>
+                    </g>
+
+                    <defs>
+                        <linearGradient id="shield-gradient-dark-win" x1="50" y1="2.5" x2="50" y2="97.5" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#854D0E"/>
+                            <stop offset="1" stop-color="#CA8A04"/>
+                        </linearGradient>
+                        <linearGradient id="shield-stroke-gradient-win" x1="50" y1="2.5" x2="50" y2="97.5" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FCD34D"/>
+                            <stop offset="1" stop-color="#FBBF24"/>
+                        </linearGradient>
+                        <linearGradient id="shield-gradient-light-win" x1="50" y1="7.5" x2="50" y2="92.5" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FDE68A"/>
+                            <stop offset="1" stop-color="#FCD34D"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="text-center md:text-left">
+                    <p class="text-base sm:text-lg text-amber-300 font-title mb-1">Insignia Obtenida:</p>
+                    <h3 class="text-xl sm:text-2xl text-white font-bold font-title">Voz que Salva Vidas</h3>
+                </div>
+            </div>
+            <p class="text-base sm:text-lg text-amber-100 mb-4">¡Felicidades! Has demostrado tener la visión, las herramientas y el compromiso para liderar la transformación. Ahora puedes articular, gestionar e inspirar a tu comunidad para construir un territorio donde la vida sea siempre la prioridad.</p>
+        </div>
+        <button onclick="restartGame()" class="theme-button theme-button-secondary font-bold py-3 px-8 rounded-lg text-lg sm:text-xl uppercase mt-8 font-title">Jugar de Nuevo</button>
+    </div>
+  </div>
+
+  <script>
+  /* =========================
+     UTILS
+    ========================= */
+  function shuffle(array) {
+    let currentIndex = array.length, randomIndex;
+    while (currentIndex != 0) {
+      randomIndex = Math.floor(Math.random() * currentIndex);
+      currentIndex--;
+      [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+    }
+    return array;
+  }
+
+  /* =========================
+     CONFIG & BANCO DE RETOS
+    ========================= */
+  const puzzles = [
+    // --- Nivel Fácil ---
+    { type:'single-choice', icon:'ph-user-focus-fill',
+      context: 'Una lideresa barrial observa que los vehículos pasan a alta velocidad frente al colegio. En lugar de esperar a la alcaldía, organiza a un grupo de madres para acompañar el cruce de los niños.',
+      question:'¿Qué principio del liderazgo comunitario está aplicando principalmente?',
+      options:['Gestión de recursos financieros','Innovación tecnológica','Acción proactiva y corresponsabilidad','Cumplimiento de la normativa de tránsito'],
+      correct:2,
+      feedbackCorrect:'¡Exacto! El liderazgo comunitario nace de la iniciativa y de asumir la responsabilidad de cuidar el entorno, sin esperar a que otros actúen.',
+      feedbackIncorrect:'Piensa en la acción central: no esperó, actuó. Eso es tomar la iniciativa y compartir la responsabilidad por el bienestar colectivo.'
+    },
+    { type:'true-false', icon:'ph-file-text-fill',
+      context: 'En una reunión del concejo municipal, un funcionario afirma que el Plan Local de Seguridad Vial (PLSV) es opcional para los municipios pequeños y rurales.',
+      question:'¿Es esta afirmación verdadera o falsa?',
+      options:['Verdadero','Falso'],
+      correct:1,
+      feedbackCorrect:'¡Correcto! El PLSV es una obligación para departamentos, ciudades capitales y municipios que cumplen criterios técnicos definidos por la ANSV, no es una elección voluntaria para todos.',
+      feedbackIncorrect:'Recuerda, la Ley Julián Esteban y sus resoluciones establecen criterios técnicos de obligatoriedad para la formulación del PLSV, basados en siniestralidad y capacidad institucional.'
+    },
+    { type: 'true-false', icon: 'ph-scales-fill',
+      context: 'Durante una discusión sobre la inseguridad vial, un participante afirma: "La participación ciudadana es un favor que otorga la administración, no una obligación".',
+      question: '¿Esta afirmación sobre la participación ciudadana es verdadera o falsa?',
+      options: ['Verdadero', 'Falso'],
+      correct: 1,
+      feedbackCorrect: '¡Correcto! La Ley 1757 de 2015 y la Constitución garantizan la participación como un derecho. Liderar es también conocer y ejercer esos derechos para incidir en las políticas públicas.',
+      feedbackIncorrect: 'La participación ciudadana es un derecho fundamental consagrado en la ley, no una concesión. Es la base para una gestión pública legítima y efectiva.'
+    },
+    // --- Nivel Intermedio ---
+    { type:'single-choice', icon:'ph-game-controller-fill',
+      context: 'Una lideresa quiere organizar una campaña educativa en su barrio sobre el respeto a las cebras, pero nota que la gente está cansada de los folletos y las charlas.',
+      question:'¿Qué estrategia innovadora podría usar para generar mayor impacto y participación comunitaria?',
+      options:['Poner más multas a quienes no respeten la cebra.','Gamificación: organizar un "reto de cruce seguro" con premios simbólicos.','Pasar un documental sobre accidentes de tránsito.','Enviar cartas a todas las casas con la normativa vigente.'],
+      correct:1,
+      feedbackCorrect:'¡Excelente elección! La gamificación transforma la educación en una experiencia memorable y colaborativa. Una comunidad que juega junta, aprende y se apropia del cambio.',
+      feedbackIncorrect:'Las estrategias basadas en el miedo o la simple información suelen tener bajo impacto. El juego, en cambio, conecta emocionalmente y fomenta la participación activa.'
+    },
+    { type:'single-choice', icon:'ph-strategy-fill',
+      context: 'En una reunión del Comité Local se analiza un problema recurrente: alta siniestralidad de motociclistas en una avenida. Usando la herramienta del Árbol de Problemas, se busca diferenciar sus componentes.',
+      question:'En este escenario, la falta de iluminación y el mal estado del asfalto serían consideradas las...',
+      options:['Efectos del problema', 'Consecuencias del problema', 'Causas del problema', 'Soluciones al problema'],
+      correct:2,
+      feedbackCorrect:'¡Eso es! El Árbol de Problemas nos enseña a mirar más allá del evento (el siniestro) y a identificar las raíces estructurales. Atacar las causas es la clave de una solución sostenible.',
+      feedbackIncorrect:'La respuesta correcta es "Causas". Recuerda que el problema central es el "tronco", los efectos son las "ramas" y las raíces son las causas profundas que lo sostienen.'
+    },
+    { type: 'dropdown-matching', icon: 'ph-users-three-fill',
+      context: 'Durante la creación del PLSV, diferentes actores asumen roles clave.',
+      question: 'Relaciona cada actor con su rol principal en el proceso:',
+      stems: ['Alcaldía municipal', 'Líderes y lideresas comunitarias', 'Comité Local de Seguridad Vial'],
+      options: ['Son las manos que movilizan, conocen los peligros y vigilan que lo planeado se cumpla.', 'Es como la asamblea de vecinos donde se deciden prioridades y se hace seguimiento.', 'Es como el maestro de obra: lidera, convoca y asegura el presupuesto.'],
+      correct: {0:2, 1:0, 2:1}, 
+      feedbackCorrect: '¡Perfecto! Cada actor es una pieza fundamental. La gestión es exitosa cuando la institucionalidad, los espacios de participación y la comunidad trabajan de forma articulada.',
+      feedbackIncorrect: 'Revisa quién tiene la responsabilidad final (maestro de obra) y quiénes son la voz del territorio (manos que movilizan). El comité es el espacio que los une.'
+    },
+    // --- Nivel Avanzado ---
+    { type:'numbered-ordering', icon:'ph-list-numbers-fill',
+      context: 'Tu comunidad ha sido seleccionada para formular su primer Plan Local de Seguridad Vial (PLSV).',
+      question:'Ordena las 5 fases principales para la construcción de un PLSV, según la guía de la ANSV.',
+      items:['Formulación de acciones y metas','Implementación del Plan','Diagnóstico y análisis situacional','Seguimiento y evaluación permanente','Alistamiento y conformación del comité'],
+      correct: {0:3, 1:4, 2:2, 3:5, 4:1},
+      feedbackCorrect:'¡Excelente! Un proceso ordenado es la base de un plan exitoso. Primero se organiza el equipo, luego se entiende el problema, se proponen soluciones, se ejecutan y finalmente se mide el impacto.',
+      feedbackIncorrect:'Piensa en un flujo lógico: no puedes proponer soluciones sin antes entender el problema, ni ejecutar sin haber planificado. El alistamiento siempre es el primer paso.'
+    },
+    { type: 'dropdown-matching', icon: 'ph-person-fill',
+      context: 'El liderazgo femenino ha demostrado tener un impacto positivo en la gestión de la seguridad vial.',
+      question: 'Relaciona cada caso con el tipo de liderazgo femenino que representa:',
+      stems: ['Una mujer coordina el PESV de una empresa, aplicando su experiencia en salud ocupacional.', 'Un grupo de madres exige y diseña una ruta escolar segura en su barrio.', 'Una joven motociclista entrena a otras mujeres para un transporte rural seguro.'],
+      options: ['Liderazgo comunitario que transforma el entorno.', 'Liderazgo técnico y de gestión desde lo institucional.', 'Liderazgo innovador que crea nuevas oportunidades.'],
+      correct: {0:1, 1:0, 2:2}, 
+      feedbackCorrect: '¡Excelente análisis! Has reconocido cómo el liderazgo femenino se manifiesta en distintos ámbitos: desde la gestión interna en una empresa, la acción comunitaria directa y la creación de soluciones innovadoras.',
+      feedbackIncorrect: 'Analiza el rol de cada mujer: ¿está dentro de una estructura formal (PESV), actuando desde la base comunitaria (ruta escolar) o creando un nuevo modelo (entrenamiento)?'
+    },
+    { type:'multiple-choice', icon:'ph-lightbulb-slash-fill',
+      context: 'Un municipio vecino ha implementado un PLSV exitoso y tu alcalde propone simplemente copiarlo y pegarlo para ahorrar tiempo.',
+      question:'¿Cuáles son los errores más comunes de este enfoque, según lo aprendido?',
+      options:['No vincular a la comunidad en el diagnóstico','Desconocer el enfoque del Sistema Seguro (culpar solo a las víctimas)','Crear acciones sin responsables ni tiempos definidos','Ignorar que cada territorio tiene realidades únicas'],
+      correct:[0,1,2,3],
+      feedbackCorrect:'¡Muy bien! Has identificado todos los errores clave. Un PLSV debe ser un traje a la medida, no una solución genérica. La participación, el enfoque sistémico y la planificación detallada son indispensables.',
+      feedbackIncorrect:'Un plan efectivo debe nacer del territorio. Copiarlo ignora las voces locales, las causas reales de los problemas y la necesidad de asignar responsabilidades claras.'
+    },
+    { type:'multiple-choice', icon:'ph-hand-heart-fill',
+      context: 'El comité de tu barrio quiere pintar un paso peatonal pero no tiene presupuesto. Como líder/lideresa, debes gestionar recursos no financieros.',
+      question:'¿Qué alianzas estratégicas podrías activar en tu comunidad para lograrlo?',
+      options:['Solicitar a una ferretería local la donación de pintura.','Pedir apoyo a estudiantes de diseño de una universidad cercana.','Organizar una jornada de voluntariado con la Junta de Acción Comunal.','Aliarse con una fundación empresarial que tenga programas de seguridad vial.'],
+      correct:[0,1,2,3],
+      feedbackCorrect:'¡Brillante! Has entendido que los recursos más valiosos son las redes y la colaboración. El liderazgo efectivo moviliza el talento, la voluntad y los activos de la propia comunidad.',
+      feedbackIncorrect:'Piensa en todos los recursos "dormidos" que existen en un territorio: el conocimiento de las universidades, los materiales de las empresas, y el tiempo de las personas. ¡Todos son válidos!'
+    }
+  ];
+
+  let state = { index: 0, solved: new Array(puzzles.length).fill(false), selected: [], soundReady: false, verifying: false };
+
+  const UI = {
+    startScreen: document.getElementById('start-screen'),
+    mainGame: document.getElementById('main-game'),
+    winScreen: document.getElementById('win-screen'),
+    puzzleTitle: document.getElementById('puzzle-title'),
+    puzzleContent: document.getElementById('puzzle-content'),
+    progressBar: document.getElementById('progress-bar'),
+    timerBar: document.getElementById('timer-bar'),
+    navButtons: document.getElementById('navigation-buttons'),
+    gameCard: document.getElementById('game-content')
+  };
+
+  const TIMER_DURATION = 60; 
+  let timerInterval = null;
+
+  let sounds;
+  function initAudio(){
+    if (state.soundReady) return;
+    sounds = {
+      click: new Tone.MembraneSynth().toDestination(),
+      correct: new Tone.Synth({ oscillator:{ type:'sine' }, envelope:{ attack:0.005, decay:0.1, sustain:0.3, release:1 }}).toDestination(),
+      incorrect: new Tone.Synth({ oscillator:{ type:'square' }, envelope:{ attack:0.01, decay:0.2, sustain:0.1, release:0.5 }}).toDestination(),
+      tick: new Tone.Synth({ oscillator:{ type:'triangle' }, volume:-20, envelope:{ attack:0.001, decay:0.1, sustain:0, release:0.1 }}).toDestination(),
+      win: new Tone.PolySynth(Tone.Synth, { volume: -8, envelope: { attack: 0.01, decay: 0.5, sustain: 0.2, release: 0.5 } }).toDestination(),
+      applause: new Tone.NoiseSynth({ noise: { type: 'white' }, envelope: { attack: 0.005, decay: 0.3, sustain: 0.1, release: 0.5 }, volume: -10 }).toDestination()
+    };
+    state.soundReady = true;
+  }
+  function play(name){
+    if (!state.soundReady || !sounds) return;
+    try {
+      if (name === 'win') {
+        sounds.win.triggerAttackRelease(["C4", "E4", "G4", "C5"], "1s", Tone.now());
+        return;
+      }
+      if (name === 'applause') {
+          sounds.applause.triggerAttackRelease("0.8s", Tone.now());
+          return;
+      }
+      const map = { click:['C1','8n'], correct:['C5','8n'], incorrect:['F3','8n'], tick:['C4','16n'] };
+      sounds[name]?.triggerAttackRelease(...map[name]);
+    } catch (e) { console.error("Sound error:", e); }
+  }
+
+  async function startGame(){
+    try { await Tone.start(); } catch(e){}
+    initAudio();
+    play('click');
+    UI.startScreen.classList.add('hidden');
+    UI.mainGame.classList.remove('hidden');
+    UI.gameCard.classList.add('relative');
+    loadPuzzle(state.index);
+  }
+  function restartGame(){
+    play('click');
+    clearInterval(timerInterval);
+    state = { index:0, solved:new Array(puzzles.length).fill(false), selected:[], soundReady:true, verifying:false };
+    UI.winScreen.classList.add('hidden');
+    UI.startScreen.classList.remove('hidden');
+    updateProgress();
+  }
+
+  function updateProgress(){
+    const solvedCount = state.solved.filter(Boolean).length;
+    const pct = Math.round((solvedCount / puzzles.length) * 100);
+    const progressBar = UI.progressBar;
+    const isHorizontal = progressBar.offsetWidth > progressBar.offsetHeight;
+    if (isHorizontal) {
+        progressBar.style.width = pct + '%';
+        progressBar.style.height = '100%';
+    } else {
+        progressBar.style.width = '100%';
+        progressBar.style.height = pct + '%';
+    }
+    progressBar.textContent = pct + '%';
+  }
+
+  function loadPuzzle(i){
+    clearInterval(timerInterval);
+    state.selected = [];
+    state.verifying = false;
+    UI.gameCard.querySelector('#feedback-overlay')?.remove();
+    updateProgress();
+    const p = puzzles[i];
+    UI.puzzleTitle.innerHTML = `<i class="ph ${p.icon} text-2xl sm:text-3xl" aria-hidden="true"></i><span class="font-title" aria-live="polite">🔹 Reto ${i+1} de ${puzzles.length}</span>`;
+    
+    let contextHtml = p.context ? `<p class="text-xs sm:text-sm text-gray-400 mb-2">${p.context}</p>` : '';
+    let questionHtml = `<p class="text-base sm:text-lg mb-4 text-gray-200">${p.question}</p>`;
+    let html = contextHtml + questionHtml;
+    
+    let instruction = '';
+    if (p.type==='multiple-choice') instruction='(Selecciona <b>varias respuestas</b>)';
+    else if (p.type==='single-choice' || p.type==='true-false') instruction='(Selecciona <b>una respuesta</b>)';
+    else if (p.type==='numbered-ordering') instruction='(<b>Asigna un número</b> a cada fase para ordenarlas)';
+    else if (p.type==='dropdown-matching') instruction='(<b>Selecciona</b> la opción correcta para cada caso)';
+    html += `<p class="text-xs text-amber-300 bg-gray-900/50 p-2 rounded-md mb-4">${instruction}</p>`;
+
+    if (p.type==='multiple-choice' || p.type==='single-choice' || p.type==='true-false'){
+      html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-3" role="listbox">';
+      const shuffledOptions = p.options.map((value, originalIndex) => ({ value, originalIndex }));
+      shuffle(shuffledOptions); // Siempre aleatoriza las opciones
+
+      shuffledOptions.forEach(({ value, originalIndex })=>{
+        html += `<div tabindex="0" role="option" aria-selected="false" data-original-index="${originalIndex}" onclick="toggleSelect(this, ${originalIndex}, '${p.type}')" onkeydown="handleOptionKey(event, this, ${originalIndex}, '${p.type}')" class="option-item p-3 rounded-lg cursor-pointer flex items-center gap-3 text-sm"><i class="ph ph-caret-right text-orange-400 text-lg"></i> <div>${value}</div></div>`;
+      });
+      html += '</div>';
+    } else if (p.type === 'numbered-ordering') {
+        html += '<div class="space-y-3">';
+        const numItems = p.items.length;
+        const shuffledItems = p.items.map((value, originalIndex) => ({ value, originalIndex }));
+        shuffle(shuffledItems);
+        shuffledItems.forEach(({ value, originalIndex }) => {
+            let optionsHtml = '';
+            for(let j = 1; j <= numItems; j++) {
+                optionsHtml += `<option value="${j}">${j}</option>`;
+            }
+            html += `
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 p-2 rounded-lg bg-gray-900/50">
+                    <label for="order-select-${originalIndex}" class="stem flex-1 text-gray-300 text-sm mb-2 sm:mb-0">${value}</label>
+                    <select id="order-select-${originalIndex}" data-original-index="${originalIndex}" onchange="checkSelects()" class="theme-select p-2 rounded-lg w-full sm:w-24 text-sm">
+                        <option value="">Pos.</option>
+                        ${optionsHtml}
+                    </select>
+                </div>`;
+        });
+        html += '</div>';
+    } else if (p.type === 'dropdown-matching') {
+        html += '<div class="space-y-3">';
+        const shuffledOptions = p.options.map((value, originalIndex) => ({ value, originalIndex }));
+        shuffle(shuffledOptions);
+        p.stems.forEach((stem, index) => {
+            let optionsHtml = shuffledOptions.map(({ value, originalIndex }) => `<option value="${originalIndex}">${value}</option>`).join('');
+            html += `
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 p-2 rounded-lg bg-gray-900/50">
+                    <label for="select-${index}" class="stem flex-1 text-gray-300 text-sm mb-2 sm:mb-0">${stem}</label>
+                    <select id="select-${index}" data-stem-index="${index}" onchange="checkSelects()" class="theme-select p-2 rounded-lg w-full sm:w-auto text-sm">
+                        <option value="">Selecciona...</option>
+                        ${optionsHtml}
+                    </select>
+                </div>`;
+        });
+        html += '</div>';
+    }
+
+
+    UI.puzzleContent.innerHTML = html;
+    const verify = `<button id="verifyBtn" onclick="checkAnswer()" class="theme-button theme-button-primary font-bold py-2 px-6 sm:py-3 sm:px-8 rounded-lg uppercase font-title opacity-50 pointer-events-none text-sm sm:text-base" aria-disabled="true">Verificar</button>`;
+    UI.navButtons.innerHTML = verify;
+    startTimer();
+  }
+
+  function nextChallenge(){
+    play('click');
+    state.index++;
+    if (state.index < puzzles.length){
+      loadPuzzle(state.index);
+    } else {
+      updateProgress();
+      play('win');
+      play('applause');
+      UI.mainGame.classList.add('hidden');
+      UI.winScreen.classList.remove('hidden');
+    }
+  }
+
+  function startTimer(){
+    clearInterval(timerInterval);
+    let timeLeft = TIMER_DURATION;
+    const timerBar = UI.timerBar;
+    const isHorizontal = timerBar.offsetWidth > timerBar.offsetHeight;
+     if (isHorizontal) {
+        timerBar.style.width = '100%';
+        timerBar.style.height = '100%';
+    } else {
+        timerBar.style.width = '100%';
+        timerBar.style.height = '100%';
+    }
+    
+    timerInterval = setInterval(()=>{
+      timeLeft--;
+      const pct = Math.max(0, (timeLeft / TIMER_DURATION) * 100);
+      if(isHorizontal) {
+        timerBar.style.width = pct + '%';
+      } else {
+        timerBar.style.height = pct + '%';
+      }
+      if (timeLeft < 5 && timeLeft > 0) play('tick');
+      if (timeLeft <= 0){ clearInterval(timerInterval); timeUp(); }
+    }, 1000);
+  }
+  function timeUp(){
+    play('incorrect');
+    showOverlayFeedback('El tiempo se agotó. ¡Pero en el liderazgo para la seguridad vial, siempre hay una nueva oportunidad para actuar!', false, true);
+  }
+
+  function setVerifyEnabled(enabled){
+    const btn = document.getElementById('verifyBtn');
+    if (!btn) return;
+    if (enabled){ btn.classList.remove('opacity-50','pointer-events-none'); btn.setAttribute('aria-disabled','false'); }
+    else { btn.classList.add('opacity-50','pointer-events-none'); btn.setAttribute('aria-disabled','true'); }
+  }
+  
+  function handleOptionKey(e, el, origIdx, type){ if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); toggleSelect(el, origIdx, type); } }
+  
+  function toggleSelect(el, origIdx, type){
+    play('click');
+    if (type==='single-choice' || type==='true-false'){
+      document.querySelectorAll('#puzzle-content .option-item.selected').forEach(n=> {
+        n.classList.remove('selected');
+        n.setAttribute('aria-selected', 'false');
+      });
+      el.classList.add('selected'); 
+      el.setAttribute('aria-selected', 'true');
+      state.selected = [origIdx];
+    } else {
+      el.classList.toggle('selected');
+      const isSelected = el.classList.contains('selected');
+      el.setAttribute('aria-selected', isSelected);
+      state.selected = Array.from(document.querySelectorAll('#puzzle-content .option-item.selected')).map(n => parseInt(n.dataset.originalIndex));
+    }
+    setVerifyEnabled(state.selected.length>0);
+  }
+
+  function checkSelects() {
+    play('click');
+    const selects = document.querySelectorAll('#puzzle-content select');
+    const allSelected = Array.from(selects).every(s => s.value !== "");
+    setVerifyEnabled(allSelected);
+  }
+  
+  function checkAnswer(){
+    if (state.verifying) return; state.verifying = true; play('click');
+    const p = puzzles[state.index];
+    let ok = false;
+    if (p.type==='single-choice' || p.type==='true-false'){
+      ok = state.selected.length===1 && state.selected[0]===p.correct;
+    } else if (p.type==='multiple-choice'){
+      ok = p.correct.length===state.selected.length && p.correct.every(v=>state.selected.includes(v));
+    } else if (p.type === 'numbered-ordering') {
+        const selects = document.querySelectorAll('#puzzle-content select');
+        const selectedValues = Array.from(selects).map(s => s.value);
+        const hasDuplicates = new Set(selectedValues).size !== selectedValues.length;
+        if (hasDuplicates || selectedValues.includes("")) {
+            ok = false;
+        } else {
+            ok = Array.from(selects).every(select => {
+                const originalIndex = parseInt(select.dataset.originalIndex);
+                const selectedPosition = parseInt(select.value);
+                return p.correct[originalIndex] === selectedPosition;
+            });
+        }
+    } else if (p.type === 'dropdown-matching') {
+        const selects = document.querySelectorAll('#puzzle-content select');
+        ok = Array.from(selects).every(select => {
+            const stemIndex = parseInt(select.dataset.stemIndex);
+            return parseInt(select.value) === p.correct[stemIndex];
+        });
+    }
+
+    const feedbackText = ok ? p.feedbackCorrect : p.feedbackIncorrect;
+    showOverlayFeedback(feedbackText, ok);
+    if (ok){ play('correct'); state.solved[state.index] = true; updateProgress(); }
+    else { play('incorrect'); }
+  }
+
+  function showOverlayFeedback(text, isCorrect, timeOut=false){
+    clearInterval(timerInterval);
+    UI.gameCard.querySelector('#feedback-overlay')?.remove();
+    const color = isCorrect ? 'green' : 'red';
+    const icon  = isCorrect ? '🎯' : (timeOut ? '⏰' : '⚠️');
+    const title = isCorrect ? '¡ACERTADO!' : (timeOut ? '¡TIEMPO AGOTADO!' : 'REINTÉNTALO');
+    const wrapper = document.createElement('div');
+    wrapper.id = 'feedback-overlay';
+    wrapper.className = 'absolute inset-0 z-10 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4';
+    wrapper.innerHTML = `
+      <div class="relative w-full max-w-xl"><div class="absolute -inset-0.5 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-400 rounded-3xl blur opacity-40"></div>
+        <div class="theme-box relative p-4 sm:p-6 rounded-3xl border-${color}-500 text-center">
+          <div class="text-3xl sm:text-4xl mb-2">${icon}</div><h3 class="text-xl sm:text-2xl md:text-3xl font-extrabold font-title text-${color}-400 tracking-wide">${title}</h3>
+          <p class="mt-3 text-sm sm:text-base leading-relaxed text-amber-100">${text}</p>
+          <div class="mt-5 flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
+            ${isCorrect
+              ? '<button class="w-full sm:w-auto theme-button theme-button-primary font-bold py-2.5 px-4 rounded-lg font-title shadow-md text-sm sm:text-base" onclick="nextChallenge()">Siguiente &rarr;</button>'
+              : '<button class="w-full sm:w-auto theme-button theme-button-primary font-bold py-2.5 px-4 rounded-lg font-title shadow-md text-sm sm:text-base" onclick="loadPuzzle(state.index)">Reintentar</button>'}
+          </div>
+          <canvas id="confetti-canvas" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+        </div></div>`;
+    UI.gameCard.appendChild(wrapper);
+    UI.navButtons.innerHTML = '';
+    if (isCorrect) launchConfetti(wrapper.querySelector('#confetti-canvas'));
+    wrapper.querySelector('button').focus();
+  }
+
+  function toggleFullScreen(){
+    play('click');
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(err => console.log(err.message));
+    else document.exitFullscreen();
+  }
+  document.addEventListener('fullscreenchange', ()=>{
+    const icon = document.querySelector('#fullscreen-btn i');
+    if (!icon) return;
+    icon.classList.toggle('ph-arrows-out', !document.fullscreenElement);
+    icon.classList.toggle('ph-arrows-in', !!document.fullscreenElement);
+  });
+
+  function launchConfetti(canvas){
+    if (!canvas) return; const ctx = canvas.getContext('2d'), D=devicePixelRatio;
+    canvas.width=canvas.offsetWidth*D; canvas.height=canvas.offsetHeight*D;
+    const p=Array.from({length:120},()=>({x:Math.random()*canvas.width,y:-Math.random()*canvas.height,s:(Math.random()*3+2)*D,c:'hsl('+Math.random()*360+',90%,65%)',vx:(Math.random()-.5)*4*D,vy:(Math.random()*2+2)*D,r:Math.random()*Math.PI*2,vr:(Math.random()-.5)*.2}));
+    let start, raf=requestAnimationFrame(function step(ts){
+        if(!start)start=ts; if(ts-start>1200)return cancelAnimationFrame(raf);
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        p.forEach(i=>{i.x+=i.vx;i.y+=i.vy;i.r+=i.vr;if(i.y>canvas.height){i.y=-10;i.x=Math.random()*canvas.width}
+        ctx.save();ctx.translate(i.x,i.y);ctx.rotate(i.r);ctx.fillStyle=i.c;ctx.fillRect(-i.s/2,-i.s/2,i.s,i.s*.6);ctx.restore();});
+        raf=requestAnimationFrame(step);});
+  }
+
+  window.startGame = startGame;
+  window.restartGame = restartGame;
+  window.nextChallenge = nextChallenge;
+  window.toggleSelect = toggleSelect;
+  window.checkAnswer = checkAnswer;
+  window.handleOptionKey = handleOptionKey;
+  window.loadPuzzle = loadPuzzle;
+  window.toggleFullScreen = toggleFullScreen;
+  window.checkSelects = checkSelects;
+  </script>
+</body>
+</html>
+
+
+
